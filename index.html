@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anatomía básica aplicada a Radiología</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#101a2e;
+      --card2:#0f1730;
+      --text:#e9eefc;
+      --muted:#a9b5d6;
+      --line:rgba(233,238,252,.12);
+      --accent:#67d4ff;
+      --accent2:#7c5cff;
+      --good:#3ee2a8;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: radial-gradient(1200px 800px at 15% 10%, rgba(124,92,255,.18), transparent 55%),
+                  radial-gradient(1100px 700px at 90% 0%, rgba(103,212,255,.18), transparent 60%),
+                  linear-gradient(180deg, #070b14, var(--bg));
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px; margin:0 auto; padding:28px 18px 64px}
+    header{
+      display:flex; gap:16px; align-items:flex-start; justify-content:space-between;
+      padding:22px; border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(16,26,46,.9), rgba(16,26,46,.65));
+      box-shadow: var(--shadow);
+    }
+    .title{display:flex; gap:14px; align-items:flex-start}
+    .badge{
+      width:46px; height:46px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(103,212,255,.25), rgba(124,92,255,.25));
+      border:1px solid rgba(233,238,252,.18);
+      display:grid; place-items:center;
+      flex:0 0 auto;
+    }
+    .badge svg{opacity:.95}
+    h1{margin:0; font-size: clamp(20px, 2.4vw, 30px); line-height:1.15}
+    .subtitle{margin:6px 0 0; color:var(--muted); max-width:72ch}
+
+    .top-actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(233,238,252,.14);
+      background: rgba(15,23,48,.65);
+      text-decoration:none;
+      color:var(--text);
+      font-weight:600;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(15,23,48,.85); border-color: rgba(103,212,255,.35)}
+    .btn small{color:var(--muted); font-weight:700; letter-spacing:.02em}
+
+    nav{
+      margin-top:16px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      padding:12px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(16,26,46,.55);
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(233,238,252,.14);
+      background: rgba(15,23,48,.55);
+      text-decoration:none;
+      color:var(--text);
+      font-weight:700;
+      font-size: 13px;
+    }
+    .chip:hover{border-color: rgba(103,212,255,.35)}
+    .chip span{color:var(--muted); font-weight:800}
+
+    main{margin-top:18px; display:grid; gap:18px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns: 1fr}
+    }
+
+    section{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(16,26,46,.6);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .sec-h{
+      padding:16px 18px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      border-bottom:1px solid rgba(233,238,252,.10);
+      background: linear-gradient(180deg, rgba(16,26,46,.92), rgba(16,26,46,.55));
+    }
+    .sec-h h2{margin:0; font-size: 18px}
+    .sec-h p{margin:0; color:var(--muted); font-size: 13px}
+    .sec-b{padding:16px 18px}
+
+    .cards{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px}
+    @media (max-width: 680px){.cards{grid-template-columns: 1fr}}
+
+    .card{
+      border:1px solid rgba(233,238,252,.12);
+      border-radius: 16px;
+      background: rgba(15,23,48,.62);
+      padding:14px;
+    }
+    .kicker{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+    .dot{width:10px; height:10px; border-radius:50%}
+    .dot.a{background: var(--accent)}
+    .dot.b{background: var(--accent2)}
+    .dot.c{background: var(--good)}
+    .dot.d{background: var(--warn)}
+    .dot.e{background: var(--bad)}
+    .card h3{margin:0; font-size: 15px}
+    .card p{margin:8px 0 0; color:var(--muted); font-size: 13px}
+
+    .list{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    .list li{margin:6px 0}
+    .pill{
+      display:inline-flex; align-items:center;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(233,238,252,.12);
+      color:var(--muted);
+      font-weight:800;
+      font-size:12px;
+      margin-right:8px;
+      background: rgba(15,23,48,.55);
+    }
+
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 760px){.two{grid-template-columns:1fr}}
+
+    table{width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius: 14px; border:1px solid rgba(233,238,252,.12)}
+    th,td{padding:10px 10px; text-align:left; font-size:13px}
+    th{background: rgba(15,23,48,.85); color: var(--text); border-bottom:1px solid rgba(233,238,252,.12)}
+    td{background: rgba(15,23,48,.55); color: var(--muted); border-bottom:1px solid rgba(233,238,252,.08)}
+    tr:last-child td{border-bottom:none}
+
+    .callout{
+      border:1px dashed rgba(103,212,255,.35);
+      background: rgba(103,212,255,.07);
+      padding:12px 14px;
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .svgbox{
+      border:1px solid rgba(233,238,252,.10);
+      border-radius: 16px;
+      background: rgba(15,23,48,.50);
+      padding:12px;
+      display:grid;
+      place-items:center;
+      min-height: 240px;
+    }
+
+    details{
+      border:1px solid rgba(233,238,252,.12);
+      border-radius: 16px;
+      background: rgba(15,23,48,.55);
+      padding:12px 14px;
+    }
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:800}
+    summary span{color:var(--muted); font-weight:800}
+
+    footer{
+      margin-top:18px;
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(16,26,46,.55);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .refs a{color: var(--accent); text-decoration: none}
+    .refs a:hover{text-decoration: underline}
+
+    .toTop{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 10;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(233,238,252,.14);
+      background: rgba(15,23,48,.75);
+      color: var(--text);
+      cursor: pointer;
+      display:none;
+    }
+    .toTop:hover{border-color: rgba(103,212,255,.35)}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="top">
+    <header>
+      <div class="title">
+        <div class="badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.5c4.7 0 8.5 3.8 8.5 8.5S16.7 19.5 12 19.5 3.5 15.7 3.5 11 7.3 2.5 12 2.5Z" stroke="rgba(233,238,252,.85)" stroke-width="1.6"/>
+            <path d="M12 7v8" stroke="rgba(103,212,255,.95)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M8.2 11h7.6" stroke="rgba(124,92,255,.95)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Anatomía básica aplicada a Radiología</h1>
+          <p class="subtitle">Posición anatómica, planos corporales, movimientos, tipos de huesos y articulaciones, terminología direccional y un ejemplo de relación anatómica–radiológica.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn" href="#refs" title="Ir a referencias"><small>📚</small> Referencias</a>
+        <a class="btn" href="#arterias" title="Ir al ejemplo radiológico"><small>🩻</small> Ejemplo radiológico</a>
+        <a class="btn" href="#terminos" title="Ir a terminología"><small>🧭</small> Términos</a>
+      </div>
+    </header>
+
+    <nav aria-label="Navegación por secciones">
+      <a class="chip" href="#posicion"><span>01</span> Posición anatómica</a>
+      <a class="chip" href="#planos"><span>02</span> Planos corporales</a>
+      <a class="chip" href="#movimientos"><span>03</span> Movimientos</a>
+      <a class="chip" href="#huesos"><span>04</span> Tipos de huesos</a>
+      <a class="chip" href="#articulaciones"><span>05</span> Articulaciones</a>
+      <a class="chip" href="#terminos"><span>06</span> Terminología direccional</a>
+      <a class="chip" href="#arterias"><span>07</span> Concepto + radiología</a>
+    </nav>
+
+    <main>
+      <!-- 01 Posición anatómica -->
+      <section id="posicion">
+        <div class="sec-h">
+          <div>
+            <h2>01. Posición anatómica</h2>
+            <p>Orientación de referencia estándar para describir estructuras con claridad.</p>
+          </div>
+          <span class="pill">Referencia</span>
+        </div>
+        <div class="sec-b grid">
+          <div>
+            <div class="callout"><strong>Definición:</strong> La posición anatómica es la postura de referencia usada para describir ubicación y relaciones entre estructuras. Es la base para definir los planos sagital, coronal y transversal.</div>
+            <ul class="list">
+              <li><strong>De pie</strong> (bipedestación) y mirando hacia adelante.</li>
+              <li><strong>Boca cerrada</strong> y expresión facial neutra.</li>
+              <li><strong>Brazos rectos</strong>, manos a la altura de las caderas, <strong>palmas hacia adelante</strong>.</li>
+              <li><strong>Pies juntos y paralelos</strong>, dedos apuntando hacia adelante.</li>
+            </ul>
+          </div>
+          <div class="svgbox" aria-label="Ilustración simple de posición anatómica">
+            <svg width="320" height="260" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de posición anatómica">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="rgba(103,212,255,.55)"/>
+                  <stop offset="1" stop-color="rgba(124,92,255,.55)"/>
+                </linearGradient>
+              </defs>
+              <rect x="16" y="16" width="288" height="228" rx="18" fill="rgba(15,23,48,.35)" stroke="rgba(233,238,252,.14)"/>
+              <!-- figure -->
+              <circle cx="160" cy="62" r="20" fill="rgba(233,238,252,.08)" stroke="rgba(233,238,252,.35)"/>
+              <line x1="160" y1="82" x2="160" y2="170" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"/>
+              <line x1="120" y1="110" x2="200" y2="110" stroke="rgba(103,212,255,.7)" stroke-width="6" stroke-linecap="round"/>
+              <line x1="124" y1="110" x2="110" y2="150" stroke="rgba(103,212,255,.55)" stroke-width="6" stroke-linecap="round"/>
+              <line x1="196" y1="110" x2="210" y2="150" stroke="rgba(103,212,255,.55)" stroke-width="6" stroke-linecap="round"/>
+              <line x1="150" y1="170" x2="140" y2="220" stroke="rgba(124,92,255,.55)" stroke-width="6" stroke-linecap="round"/>
+              <line x1="170" y1="170" x2="180" y2="220" stroke="rgba(124,92,255,.55)" stroke-width="6" stroke-linecap="round"/>
+              <text x="160" y="36" text-anchor="middle" fill="rgba(233,238,252,.75)" font-size="13" font-weight="700">Mirada al frente · Palmas al frente</text>
+              <text x="160" y="244" text-anchor="middle" fill="rgba(169,181,214,.9)" font-size="12" font-weight="700">Posición anatómica</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Planos -->
+      <section id="planos">
+        <div class="sec-h">
+          <div>
+            <h2>02. Planos corporales</h2>
+            <p>Planos imaginarios para dividir el cuerpo y describir anatomía y movimiento.</p>
+          </div>
+          <span class="pill">Sagital · Coronal · Transversal</span>
+        </div>
+        <div class="sec-b two">
+          <div>
+            <div class="cards">
+              <div class="card">
+                <div class="kicker"><span class="dot a"></span><h3>Plano sagital</h3></div>
+                <p>Plano vertical que divide el cuerpo en <strong>izquierda</strong> y <strong>derecha</strong>. Se asocia a movimientos hacia adelante/atrás (p. ej., flexión y extensión).</p>
+                <ul class="list">
+                  <li>Ejemplos: caminar, correr, sentadillas.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="kicker"><span class="dot b"></span><h3>Plano coronal (frontal)</h3></div>
+                <p>Plano vertical que divide el cuerpo en <strong>anterior</strong> (frente) y <strong>posterior</strong> (atrás). Describe movimientos laterales.</p>
+                <ul class="list">
+                  <li>Ejemplos: abducción y aducción.</li>
+                </ul>
+              </div>
+              <div class="card" style="grid-column:1 / -1">
+                <div class="kicker"><span class="dot c"></span><h3>Plano transversal (axial)</h3></div>
+                <p>Plano horizontal que separa el cuerpo en <strong>superior</strong> e <strong>inferior</strong>. Es clave para entender <strong>rotaciones</strong>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="svgbox" aria-label="Esquema de planos corporales">
+            <svg width="360" height="260" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de planos sagital, coronal y transversal">
+              <rect x="16" y="16" width="328" height="228" rx="18" fill="rgba(15,23,48,.35)" stroke="rgba(233,238,252,.14)"/>
+              <!-- body block -->
+              <rect x="150" y="56" width="60" height="150" rx="18" fill="rgba(233,238,252,.06)" stroke="rgba(233,238,252,.25)"/>
+              <!-- sagittal plane -->
+              <rect x="178" y="50" width="4" height="162" fill="rgba(103,212,255,.75)"/>
+              <text x="240" y="72" fill="rgba(103,212,255,.95)" font-size="12" font-weight="800">Sagital</text>
+              <!-- coronal plane -->
+              <rect x="140" y="114" width="80" height="4" fill="rgba(124,92,255,.75)" transform="rotate(90 180 116)"/>
+              <text x="44" y="72" fill="rgba(124,92,255,.95)" font-size="12" font-weight="800">Coronal</text>
+              <!-- transverse -->
+              <rect x="140" y="126" width="80" height="4" fill="rgba(62,226,168,.75)"/>
+              <text x="240" y="146" fill="rgba(62,226,168,.95)" font-size="12" font-weight="800">Transversal</text>
+              <text x="180" y="238" text-anchor="middle" fill="rgba(169,181,214,.9)" font-size="12" font-weight="700">Planos anatómicos</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Movimientos -->
+      <section id="movimientos">
+        <div class="sec-h">
+          <div>
+            <h2>03. Movimientos anatómicos</h2>
+            <p>Movimientos básicos y su plano principal de ejecución.</p>
+          </div>
+          <span class="pill">Función + plano + estructura</span>
+        </div>
+        <div class="sec-b">
+          <div class="two">
+            <div>
+              <details open>
+                <summary>Flexión / Extensión <span>(Plano sagital)</span></summary>
+                <ul class="list">
+                  <li><strong>Flexión:</strong> disminuye el ángulo entre dos estructuras.</li>
+                  <li><strong>Extensión:</strong> aumenta el ángulo.</li>
+                  <li><strong>Estructuras:</strong> hombros, codos, columna, rodilla, pie.</li>
+                </ul>
+              </details>
+              <details>
+                <summary>Abducción / Aducción <span>(Plano coronal)</span></summary>
+                <ul class="list">
+                  <li><strong>Abducción:</strong> aleja una parte del cuerpo de la línea media.</li>
+                  <li><strong>Aducción:</strong> aproxima hacia la línea media.</li>
+                  <li><strong>Estructuras:</strong> brazos, piernas, dedos.</li>
+                </ul>
+              </details>
+              <details>
+                <summary>Rotación interna / externa <span>(Plano transversal)</span></summary>
+                <ul class="list">
+                  <li><strong>Rotación medial (interna):</strong> la superficie anterior se acerca a la línea media.</li>
+                  <li><strong>Rotación lateral (externa):</strong> la superficie anterior se aleja de la línea media.</li>
+                  <li><strong>Estructuras:</strong> cabeza, brazos, piernas.</li>
+                </ul>
+              </details>
+            </div>
+            <div>
+              <details open>
+                <summary>Pronación / Supinación <span>(Mano y pie)</span></summary>
+                <ul class="list">
+                  <li><strong>Mano:</strong> pronación = radio cruza sobre cúbito, palma hacia abajo/atrás; supinación = palma hacia arriba/adelante.</li>
+                  <li><strong>Pie:</strong> pronación = rota hacia adentro (carga medial); supinación = rota hacia afuera (carga lateral).</li>
+                </ul>
+              </details>
+              <details>
+                <summary>Elevación / Depresión <span>(Plano coronal)</span></summary>
+                <ul class="list">
+                  <li><strong>Elevación:</strong> desplazamiento hacia arriba (hacia la cabeza).</li>
+                  <li><strong>Depresión:</strong> desplazamiento hacia abajo (hacia los pies).</li>
+                  <li><strong>Estructuras:</strong> escápulas, mandíbula, miembros.</li>
+                </ul>
+              </details>
+              <details>
+                <summary>Protracción / Retracción <span>(Sagital y transversal)</span></summary>
+                <ul class="list">
+                  <li><strong>Protracción:</strong> desplazamiento hacia adelante.</li>
+                  <li><strong>Retracción:</strong> desplazamiento hacia atrás.</li>
+                  <li><strong>Estructuras:</strong> escápulas, cuello, mandíbula.</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 Huesos -->
+      <section id="huesos">
+        <div class="sec-h">
+          <div>
+            <h2>04. Tipos de huesos (por forma)</h2>
+            <p>Clasificación: largos, cortos, planos, irregulares y sesamoideos.</p>
+          </div>
+          <span class="pill">206 huesos</span>
+        </div>
+        <div class="sec-b">
+          <div class="cards">
+            <div class="card">
+              <div class="kicker"><span class="dot a"></span><h3>Largos</h3></div>
+              <p>Más largos que anchos. Soportan peso y facilitan movimiento.</p>
+              <ul class="list">
+                <li><strong>Ejemplos:</strong> fémur, tibia, peroné, húmero, radio, cúbito, metacarpianos, metatarsianos, falanges.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="kicker"><span class="dot b"></span><h3>Cortos</h3></div>
+              <p>Longitud y ancho similares. Dan estabilidad con movimiento limitado.</p>
+              <ul class="list">
+                <li><strong>Ubicación:</strong> muñeca (carpos) y tobillo (tarsos).</li>
+                <li><strong>Ejemplos:</strong> escafoides, semilunar, piramidal, ganchoso, pisiforme, grande, trapezoide, trapecio; calcáneo, astrágalo, navicular, cuboides, cuneiformes.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="kicker"><span class="dot c"></span><h3>Planos</h3></div>
+              <p>Aplanados. Protegen órganos y ofrecen gran superficie de inserción muscular.</p>
+              <ul class="list">
+                <li><strong>Ejemplos:</strong> frontal, parietal, occipital, nasal, lagrimal, vómer; esternón, costillas; ilion, isquion, pubis.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="kicker"><span class="dot d"></span><h3>Irregulares</h3></div>
+              <p>Forma compleja. Suelen proteger estructuras internas.</p>
+              <ul class="list">
+                <li><strong>Ejemplos:</strong> vértebras (protegen médula espinal), huesos de la pelvis.</li>
+              </ul>
+            </div>
+            <div class="card" style="grid-column:1 / -1">
+              <div class="kicker"><span class="dot e"></span><h3>Sesamoideos</h3></div>
+              <p>Pequeños y redondos dentro de tendones. Protegen el tendón del estrés.</p>
+              <ul class="list">
+                <li><strong>Ejemplo:</strong> rótula (patela).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Articulaciones -->
+      <section id="articulaciones">
+        <div class="sec-h">
+          <div>
+            <h2>05. Tipos de articulaciones</h2>
+            <p>Unión entre huesos con o sin movimiento. Se clasifican por tejido y rango de movimiento.</p>
+          </div>
+          <span class="pill">Sinoviales · Fibrosas · Cartilaginosas</span>
+    	</div>
+        <div class="sec-b">
+          <div class="cards">
+            <div class="card">
+              <div class="kicker"><span class="dot a"></span><h3>Sinoviales</h3></div>
+              <p>Articulaciones <strong>móviles</strong>. Las caras articulares no están en contacto directo; el movimiento se limita por cápsula, ligamentos y músculos.</p>
+              <ul class="list">
+                <li><strong>Ubicación frecuente:</strong> extremidades superiores e inferiores.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="kicker"><span class="dot b"></span><h3>Fibrosas</h3></div>
+              <p>Más simples y <strong>poco móviles</strong>; sin rango de movimiento intencional.</p>
+              <ul class="list">
+                <li><strong>Suturas</strong> del cráneo</li>
+                <li><strong>Gonfosis</strong> (diente–alvéolo)</li>
+                <li><strong>Sindesmosis</strong> (radio–cúbito / tibia–peroné)</li>
+              </ul>
+            </div>
+            <div class="card" style="grid-column:1 / -1">
+              <div class="kicker"><span class="dot c"></span><h3>Cartilaginosas</h3></div>
+              <p>Unidas por <strong>cartílago</strong>. Dos tipos:</p>
+              <ul class="list">
+                <li><strong>Sincondrosis:</strong> cartílago hialino + hueso, <strong>inmóviles</strong> (placa epifisaria; región torácica anterior).</li>
+                <li><strong>Sínfisis:</strong> movimiento limitado (p. ej., <strong>sínfisis púbica</strong>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <table aria-label="Tabla comparativa de articulaciones">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Tejido de unión</th>
+                  <th>Movilidad</th>
+                  <th>Ejemplos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sinoviales</td>
+                  <td>Cápsula + líquido sinovial</td>
+                  <td>Alta</td>
+                  <td>Rodilla, hombro</td>
+                </tr>
+                <tr>
+                  <td>Fibrosas</td>
+                  <td>Tejido fibroso</td>
+                  <td>Nula / mínima</td>
+                  <td>Suturas, gonfosis, sindesmosis</td>
+                </tr>
+                <tr>
+                  <td>Cartilaginosas</td>
+                  <td>Cartílago (hialino o fibrocartílago)</td>
+                  <td>Limitada</td>
+                  <td>Placa epifisaria, sínfisis púbica</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:12px" class="callout">
+            <strong>Nota:</strong> https://www.canva.com/design/DAHBIkEoBsk/RM5tnMWqV3_FkepF_VjBbQ/edit?utm_content=DAHBIkEoBsk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton.
+          </div>
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn" href="https://www.canva.com/design/DAHBIkEoBsk/RM5tnMWqV3_FkepF_VjBbQ/edit?utm_content=DAHBIkEoBsk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener">🦴 Canva: Huesos</a>
+            <a class="btn" href="https://www.canva.com/design/DAHBIlad2yM/VhBGajTK1QFRNmqxsznB2g/edit?utm_content=DAHBIlad2yM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener">🦴 Canva: Articulaciones</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 Terminología -->
+      <section id="terminos">
+        <div class="sec-h">
+          <div>
+            <h2>06. Terminología anatómica direccional</h2>
+            <p>Términos para ubicar estructuras y describir hallazgos en imágenes radiológicas.</p>
+          </div>
+          <span class="pill">Aplicación clínica</span>
+        </div>
+        <div class="sec-b">
+          <table aria-label="Tabla de términos anatómicos direccionales">
+            <thead>
+              <tr>
+                <th>Término</th>
+                <th>Significado</th>
+                <th>Ejemplo en radiología</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Anterior</td>
+                <td>Hacia el frente del cuerpo.</td>
+                <td>Ubicar estructuras en una radiografía de tórax (frontal).</td>
+              </tr>
+              <tr>
+                <td>Posterior</td>
+                <td>Hacia la espalda.</td>
+                <td>Columna vertebral proyectada posteriormente en RX.</td>
+              </tr>
+              <tr>
+                <td>Proximal</td>
+                <td>Más cercano al origen o al tronco.</td>
+                <td>“Fractura proximal de fémur”.</td>
+              </tr>
+              <tr>
+                <td>Distal</td>
+                <td>Más alejado del origen o del tronco.</td>
+                <td>“Fractura distal de radio”.</td>
+              </tr>
+              <tr>
+                <td>Medial</td>
+                <td>Más cercano a la línea media.</td>
+                <td>Distinguir masas o desviaciones hacia la línea media.</td>
+              </tr>
+              <tr>
+                <td>Lateral</td>
+                <td>Más alejado de la línea media.</td>
+                <td>Diferenciar compartimentos / proyecciones laterales.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:12px" class="callout">
+            <strong>Clave radiológica:</strong> estos términos reducen ambigüedad en informes (ubicación exacta + lado + nivel + relación con estructuras vecinas).
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 Relación con radiología -->
+      <section id="arterias">
+        <div class="sec-h">
+          <div>
+            <h2>07. Relación entre conceptos y radiología</h2>
+            <p>Ejemplo: arteria occipital y arteria temporal superficial (rama posterior).</p>
+          </div>
+          <span class="pill">Imagen</span>
+        </div>
+        <div class="sec-b grid">
+          <div>
+            <div class="card">
+              <div class="kicker"><span class="dot a"></span><h3>¿Qué se busca al “asociar conceptos”?</h3></div>
+              <p>Conectar la anatomía (origen, trayecto, relaciones) con lo que se ve en una imagen diagnóstica (Angio-TC, Doppler, etc.) para interpretar hallazgos con precisión.</p>
+              <ul class="list">
+                <li><strong>Arteria occipital:</strong> rama de la carótida externa, trayecto posterior hacia región occipital.</li>
+                <li><strong>Temporal superficial:</strong> rama terminal de carótida externa (rama posterior/parietal).</li>
+              </ul>
+            </div>
+            <div style="margin-top:12px" class="callout">
+              <strong>Tip:</strong> Juan David Torres Foronda <code>&lt;img&gt;</code>.
+            </div>
+            <details style="margin-top:10px">
+              <summary>Link Cannva</summary>
+              <p style="color:var(--muted); margin:10px 0 0">
+                1) https://www.canva.com/design/DAHBIlad2yM/VhBGajTK1QFRNmqxsznB2g/edit?utm_content=DAHBIlad2yM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton</code>. <br/>
+              
+                 </p>
+            </details>
+          </div>
+          <div>
+            <div class="svgbox" aria-label="Contenedor de imagen">
+              <div style="text-align:center; padding:14px">
+                <div style="font-weight:900; letter-spacing:.02em">Imagen no incrustada</div>
+                <div style="color:var(--muted); font-size:13px; margin-top:8px">
+                  Coloca tu archivo aquí (ej.: <strong>arterias.png</strong>) para mostrar la relación anatómica–radiológica.
+                </div>
+                <div style="margin-top:12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
+                  <span class="pill">Occipital</span>
+                  <span class="pill">Temporal superficial</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Referencias -->
+      <section id="refs">
+        <div class="sec-h">
+          <div>
+            <h2>Referencias bibliográficas</h2>
+            <p>Fuentes usadas para planos, posición anatómica y conceptos asociados.</p>
+          </div>
+          <span class="pill">Links</span>
+        </div>
+        <div class="sec-b refs">
+          <ul class="list">
+            <li><a href="https://teachmeanatomy.info/the-basics/anatomical-terminology/planes/" target="_blank" rel="noopener">TeachMeAnatomy – Anatomical planes</a> (2012).</li>
+            <li><a href="https://teachmeanatomy.info/the-basics/anatomical-terminology/anatomical-position/" target="_blank" rel="noopener">TeachMeAnatomy – Anatomical position</a> (2012).</li>
+            <li><a href="https://www.kenhub.com/es/library/anatomia-es/artrologia-tipos-de-articulaciones" target="_blank" rel="noopener">Kenhub – Artrología: tipos de articulaciones</a> (2022).</li>
+            <li><a href="https://www.kenhub.com/es/library/anatomia-es/tipos-de-movimientos-del-cuerpo-humano" target="_blank" rel="noopener">Kenhub – Tipos de movimientos del cuerpo humano</a> (2021).</li>
+            <li><a href="https://www.osmosis.org/answers/anatomical-position" target="_blank" rel="noopener">Osmosis – Anatomical position</a> (s/f; consultado 12 feb 2026).</li>
+          </ul>
+          <div class="callout" style="margin-top:12px">
+            Apoyo de IA.
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Hecho para estudiar y presentar conceptos anatómicos con enfoque diagnóstico.
+      </footer>
+    </main>
+  </div>
+
+  <button class="toTop" id="toTop" aria-label="Volver arriba">↑ Arriba</button>
+
+  <script>
+    // botón "arriba"
+    const toTop = document.getElementById('toTop');
+    const onScroll = () => {
+      if (window.scrollY > 600) toTop.style.display = 'inline-flex';
+      else toTop.style.display = 'none';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // resaltar chip activo (simple)
+    const chips = Array.from(document.querySelectorAll('nav a.chip'));
+    const sections = chips.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const obs = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if (!visible) return;
+      const id = '#' + visible.target.id;
+      chips.forEach(c => {
+        const active = c.getAttribute('href') === id;
+        c.style.borderColor = active ? 'rgba(103,212,255,.55)' : 'rgba(233,238,252,.14)';
+        c.style.background = active ? 'rgba(103,212,255,.10)' : 'rgba(15,23,48,.55)';
+      });
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: [0.15, 0.25, 0.35] });
+    sections.forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
